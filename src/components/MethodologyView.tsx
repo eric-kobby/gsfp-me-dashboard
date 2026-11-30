@@ -68,64 +68,64 @@ export function MethodologyView() {
                   <b>Monitoring visits</b>
                   <span className="ic">count</span>
                 </td>
-                <td>How many monitoring forms were submitted in the selection.</td>
-                <td className="calc">number of visits</td>
+                <td>How many monitoring forms were submitted in the current selection.</td>
+                <td className="calc">count the forms</td>
               </tr>
               <tr>
                 <td>
                   <b>Schools covered</b>
                   <span className="ic">count</span>
                 </td>
-                <td>Distinct schools reached by at least one visit — a school visited three times counts once.</td>
-                <td className="calc">distinct schools</td>
+                <td>How many different schools were reached — a school visited three times still counts once.</td>
+                <td className="calc">count the distinct schools</td>
               </tr>
               <tr>
                 <td>
                   <b>Pupils enrolled</b>
                   <span className="ic">count</span>
                 </td>
-                <td>Total enrolment across covered schools, using each school’s latest enrolment (boys + girls).</td>
-                <td className="calc">Σ latest enrolment</td>
+                <td>Total enrolment across the schools covered, taking each school’s most recent figure.</td>
+                <td className="calc">add up each school’s latest (boys + girls)</td>
               </tr>
               <tr>
                 <td>
                   <b>Caterers health-screened</b>
                   <span className="ic">percent · per caterer</span>
                 </td>
-                <td>Share of caterers who have undergone the mandatory health screening.</td>
-                <td className="calc">screened ÷ all caterers</td>
+                <td>Of all caterers seen, the share who have had the mandatory health screening.</td>
+                <td className="calc">screened caterers ÷ all caterers × 100</td>
               </tr>
               <tr>
                 <td>
                   <b>Cooks with valid certificate</b>
                   <span className="ic">percent · per cook</span>
                 </td>
-                <td>Cooks holding a valid health certificate, pooled across every caterer.</td>
-                <td className="calc">Σ certified ÷ Σ cooks</td>
+                <td>Of all cooks across every caterer, the share holding a valid health certificate.</td>
+                <td className="calc">certified cooks ÷ total cooks × 100</td>
               </tr>
               <tr>
                 <td>
                   <b>Menu followed</b>
                   <span className="ic">percent · conditional</span>
                 </td>
-                <td>Among schools that have a menu, the share actually following it.</td>
-                <td className="calc">following ÷ have-menu</td>
+                <td>Among only the schools that have a menu, the share actually following it.</td>
+                <td className="calc">schools following ÷ schools with a menu × 100</td>
               </tr>
               <tr>
                 <td>
                   <b>Service quality score</b>
                   <span className="ic">percent · composite</span>
                 </td>
-                <td>Average pass rate across the 8-item observation checklist (see M5).</td>
-                <td className="calc">yes ÷ (8 × observed)</td>
+                <td>Average pass rate across the 8-item kitchen-observation checklist (spelled out in M5).</td>
+                <td className="calc">“yes” marks ÷ (8 items × observed visits) × 100</td>
               </tr>
               <tr>
                 <td>
                   <b>Pupils eating the meals</b>
                   <span className="ic">percent</span>
                 </td>
-                <td>Share of visits where the interviewed pupil says they eat the meals.</td>
-                <td className="calc">eat=yes ÷ all visits</td>
+                <td>Of all visits, the share where the interviewed pupil says they eat the meals.</td>
+                <td className="calc">pupils answering “yes” ÷ all visits × 100</td>
               </tr>
             </tbody>
           </table>
@@ -189,26 +189,31 @@ export function MethodologyView() {
               </tr>
             </thead>
             <tbody>
-              <tr><td><b>Daily records form available</b></td><td className="calc">has a form ÷ all visits</td></tr>
-              <tr><td><b>Daily records in use</b> <span className="ic">conditional</span></td><td className="calc">in use ÷ visits that have a form</td></tr>
-              <tr><td><b>Regional/district menu available</b></td><td className="calc">has a menu ÷ all visits</td></tr>
-              <tr><td><b>Menu followed</b> <span className="ic">conditional</span></td><td className="calc">following ÷ visits that have a menu</td></tr>
-              <tr><td><b>Meal cooked on premises</b></td><td className="calc">on premises ÷ all visits</td></tr>
-              <tr><td><b>Standard kitchen</b> <span className="ic">conditional</span></td><td className="calc">standard kitchen ÷ visits cooking on premises</td></tr>
-              <tr><td><b>Pupils enrolled on NHIS</b></td><td className="calc">NHIS=yes ÷ all visits</td></tr>
+              <tr><td><b>Daily records form available</b></td><td className="calc">visits with a form ÷ all visits × 100</td></tr>
+              <tr><td><b>Daily records in use</b> <span className="ic">conditional</span></td><td className="calc">in use ÷ visits that have a form × 100</td></tr>
+              <tr><td><b>Regional/district menu available</b></td><td className="calc">visits with a menu ÷ all visits × 100</td></tr>
+              <tr><td><b>Menu followed</b> <span className="ic">conditional</span></td><td className="calc">following ÷ visits with a menu × 100</td></tr>
+              <tr><td><b>Meal cooked on premises</b></td><td className="calc">cooked on premises ÷ all visits × 100</td></tr>
+              <tr><td><b>Standard kitchen</b> <span className="ic">conditional</span></td><td className="calc">standard kitchen ÷ visits cooking on premises × 100</td></tr>
+              <tr><td><b>Pupils enrolled on NHIS</b></td><td className="calc">answered “yes” ÷ all visits × 100</td></tr>
             </tbody>
           </table>
         </div>
         <h4>Caterer health-certification funnel</h4>
+        <p>
+          Four stages on the road to a valid certificate. The first three are each a share of all
+          caterers; the last is a share of all cooks:
+        </p>
         <div className="formula">
-          <b>screened</b>{'  = caterers screened          '}<span className="op">÷ all caterers × 100</span>{'\n'}
-          <b>obtained</b>{'  = certificate obtained       '}<span className="op">÷ all caterers × 100</span>{'\n'}
-          <b>sighted </b>{'  = certificate seen by monitor '}<span className="op">÷ all caterers × 100</span>{'\n'}
-          <b>cooks   </b>{'  = valid-certificate cooks     '}<span className="op">÷ all cooks   × 100</span>
+          <b>screened</b> = screened caterers ÷ all caterers × 100{'\n'}
+          <b>obtained</b> = caterers who obtained the certificate ÷ all caterers × 100{'\n'}
+          <b>sighted</b> = caterers whose certificate the monitor actually saw ÷ all caterers × 100{'\n'}
+          <b>cooks</b> = cooks holding a valid certificate ÷ all cooks × 100
         </div>
         <p className="lead">
-          Stages are cumulative — you cannot have a sighted certificate without obtaining one — so the
-          bars step down. The gap between first and last stage is the drop-off to close.
+          The stages are cumulative — a certificate cannot be sighted unless it was first obtained — so
+          the bars step down. The distance between the first and last bar is the gap the programme needs
+          to close.
         </p>
       </Section>
 
@@ -255,7 +260,8 @@ export function MethodologyView() {
           <br />
           <br />
           <b>Other meals per day</b> is an average, not a percentage — the mean number of additional
-          daily meals pupils report. A low value is a food-security signal, shown in amber below two.
+          daily meals pupils report. A low value is a food-security signal, and the figure turns amber
+          when it falls below two meals a day.
         </div>
       </Section>
 
@@ -266,20 +272,21 @@ export function MethodologyView() {
         title="Composition & challenges — two kinds of share"
         note="These sections use two different denominators; telling them apart avoids a common misreading."
       >
-        <h4>A · Share of responses — stacked bars (sum to 100%)</h4>
+        <h4>A · Make-up of one thing — stacked bars (always total 100%)</h4>
         <p>
-          Kitchen facilities, water sources, cooking days and Handy-Measures ease are one bar split
-          into segments. Each segment is that option ÷ the total of all segments, so the bar fills to
-          100%.
+          Kitchen facilities, water sources, cooking days and Handy-Measures ease show how one thing
+          breaks down. Each school gives a single answer, so the segments are parts of one whole: each
+          segment is that option divided by the total of all answers, and the bar always fills to
+          exactly 100%.
         </p>
         <div className="formula">
-          segment % = <b>this option</b> <span className="op">÷ total responses × 100</span>
+          one segment = <b>answers for this option</b> <span className="op">÷ all answers × 100</span>
         </div>
-        <h4>B · Share of visits — ranked bars (can exceed 100% together)</h4>
+        <h4>B · How often something was reported — ranked bars (need not total 100%)</h4>
         <p>
           Caterer challenges, funding sources, purchase sources and protein-by-weekday are
-          multi-select: one visit can report several. Each bar is that option ÷ all visits, so a
-          single visit adds to several bars and they need not sum to 100%.
+          multi-select — one visit can tick several. Each bar is that option divided by all visits, so
+          a single visit can add to more than one bar and the bars need not add up to 100%.
         </p>
         <div className="formula">
           bar % = <b>visits reporting this option</b> <span className="op">÷ all visits × 100</span>
