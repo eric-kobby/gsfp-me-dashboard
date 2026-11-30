@@ -134,13 +134,14 @@ export function MethodologyView() {
         <div className="eg">
           <span className="tag">Worked example · illustrative</span>
           <p>
-            <b>Cooks with valid certificate.</b> Three caterers are monitored, with cooks certified 2
-            of 3, 1 of 2, and 3 of 4.
+            <b>Cooks with valid certificate.</b> Three caterers are monitored. The first employs 3
+            cooks, 2 of whom hold a valid health certificate; the second employs 2 cooks, 1 of them
+            certified; the third employs 4 cooks, 3 certified.
           </p>
           <div className="calc">
-            certified = 2 + 1 + 3 = 6
+            certified cooks = 2 + 1 + 3 = 6
             <br />
-            all cooks = 3 + 2 + 4 = 9
+            total cooks = 3 + 2 + 4 = 9
             <br />
             score = 6 ÷ 9 × 100 = <span className="res">67%</span>
           </div>
