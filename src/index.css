@@ -1041,9 +1041,9 @@ table,
   color: var(--bg);
   font-size: 11.5px;
   line-height: 1.45;
-  padding: 6px 9px;
+  padding: 7px 10px;
   border-radius: 3px;
-  max-width: 250px;
+  max-width: 300px;
   opacity: 0;
   transition: opacity 0.09s;
 }
